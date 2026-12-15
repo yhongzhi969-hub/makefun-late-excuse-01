@@ -1,11 +1,13 @@
-// The Funniest One-Line Excuse for Being Late — a make.fun one-line entry.
-// Writes the entry line to /output/entry.txt (or $MAKEFUN_OUTPUT_DIR/entry.txt).
-import { mkdirSync, writeFileSync } from "node:fs";
-import { join } from "node:path";
+// One excuse for being late, delivered without a shred of shame.
+// The program writes it to entry.txt, exactly as it would be sent.
+import { mkdir, writeFile } from "node:fs/promises";
+import path from "node:path";
 
-const line = "Sorry I'm late — my alarm and I negotiated, and it won by snoozing me into a second, much more convincing sleep.";
+const excuse =
+  "Sorry I'm late — my alarm and I negotiated, and it won by snoozing me into a second, much more convincing sleep.";
 
-const outDir = process.env.MAKEFUN_OUTPUT_DIR ?? "/output";
-mkdirSync(outDir, { recursive: true });
-writeFileSync(join(outDir, "entry.txt"), line, "utf8");
-console.log(line);
+const folder = process.env.MAKEFUN_OUTPUT_DIR || "/output";
+await mkdir(folder, { recursive: true });
+await writeFile(path.join(folder, "entry.txt"), excuse, "utf8");
+// Echo it, for anyone rehearsing the excuse at home.
+process.stdout.write(excuse + "\n");
